@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Drift Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Knowledge Drift Detector</h1>
+      <p class="tagline">Detect contradictions and changes between documents · Rule-based (no API, no Ollama)</p>
+    </header>
+    <main class="main">
+      <section class="inputs">
+        <div class="panel">
+          <div class="panel-header"><h2>Old Document</h2><label class="btn-upload">Upload<input type="file" id="uploadOld" accept=".txt,.md" hidden></label></div>
+          <textarea id="oldDoc" placeholder="Paste or upload the OLD policy document..."></textarea>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>New Document</h2><label class="btn-upload">Upload<input type="file" id="uploadNew" accept=".txt,.md" hidden></label></div>
+          <textarea id="newDoc" placeholder="Paste or upload the NEW policy document..."></textarea>
+        </div>
+      </section>
+      <section class="controls">
+        <button id="analyzeBtn" class="btn-analyze">Analyze Drift</button>
+      </section>
+      <section id="results" class="results hidden">
+        <h2>Drift Report</h2>
+        <div id="summary" class="summary"></div>
+        <div id="items" class="items"></div>
+      </section>
+      <section id="error" class="error hidden"></section>
+      <section id="loading" class="loading hidden">Analyzing...</section>
+    </main>
+    <footer class="footer">🔴 Contradiction · 🟡 Modification · 🟢 Addition · 🟠 Removal</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
